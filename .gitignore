@@ -10,3 +10,9 @@ __pycache__/
 
 # Chroma database
 zhanmei_db_v3/
+
+# Knowledge base data
+data.md
+
+# Processed message IDs
+processed_msgids.txt

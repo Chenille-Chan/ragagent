@@ -64,14 +64,14 @@ class OpenAICompatibleEmbeddings(Embeddings):
         return response.data[0].embedding
 
 
-# 1. 配置 API
-LLM_API_KEY = os.getenv("OPENAI_API_KEY", "sk-fusqnjnxdowivxvrrvzysvzseabnibwmeqaqsohcdlnnxuyl")
-LLM_BASE_URL = os.getenv("OPENAI_BASE_URL", "https://api.siliconflow.cn/v1")
-LLM_MODEL = os.getenv("OPENAI_MODEL", "qwen/qwen3.5-9b")
+# 1. 配置 API (从环境变量读取，无默认值)
+LLM_API_KEY = os.getenv("OPENAI_API_KEY")
+LLM_BASE_URL = os.getenv("OPENAI_BASE_URL")
+LLM_MODEL = os.getenv("OPENAI_MODEL")
 
-EMBEDDING_API_KEY = os.getenv("DASHSCOPE_API_KEY", "sk-2aca1ab09cd04a3082ce319b9f866729")
-EMBEDDING_BASE_URL = os.getenv("OPENAI_EMBEDDING_BASE_URL", "https://dashscope.aliyuncs.com/compatible-mode/v1")
-EMBEDDING_MODEL = os.getenv("OPENAI_EMBEDDING_MODEL", "text-embedding-v3")
+EMBEDDING_API_KEY = os.getenv("DASHSCOPE_API_KEY")
+EMBEDDING_BASE_URL = os.getenv("OPENAI_EMBEDDING_BASE_URL")
+EMBEDDING_MODEL = os.getenv("OPENAI_EMBEDDING_MODEL")
 EMBEDDING_DIMENSIONS_ENV = os.getenv("OPENAI_EMBEDDING_DIMENSIONS")
 EMBEDDING_DIMENSIONS = int(EMBEDDING_DIMENSIONS_ENV) if EMBEDDING_DIMENSIONS_ENV else 1024
 EMBEDDING_BATCH_SIZE = int(os.getenv("OPENAI_EMBEDDING_BATCH_SIZE", "5"))
